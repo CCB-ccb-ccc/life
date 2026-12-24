@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-<title>我的小窝 · 模块化人生养成工作台 v1.14.7 App 原生适配版</title>
+<title>我的小窝 · 模块化人生养成工作台 v1.14.8 UI App 适配版</title>
 <meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control">
 <meta content="no-cache" http-equiv="Pragma">
 <meta content="0" http-equiv="Expires">
@@ -647,10 +647,57 @@ body.eng-study .eng-grade{padding:11px 6px}
 #lifeConfirm .lc-title{font-size:16px;font-weight:800;margin-bottom:8px}
 #lifeConfirm .lc-msg{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px}
 #lifeConfirm .lc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-/* 刘海屏 / 手势区安全边距（App 环境） */
-body.life-app .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom));}
-body.life-app #sidebar{padding-left:calc(12px + env(safe-area-inset-left));}
-body.life-app .topbar{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));}
+/* ========== App 沉浸式状态栏与移动端安全区（v1.14.8） ==========
+   宿主启用透明状态栏 + LAYOUT_FULLSCREEN，网页延伸到状态栏下方；
+   顶部统一由 .shell 的 padding-top 避让，底部由各固定栏避让手势区。 */
+body.life-app{--life-top-inset:max(env(safe-area-inset-top),var(--life-status-h,0px));
+  --life-bottom-inset:env(safe-area-inset-bottom)}
+body.life-app .shell{padding-top:var(--life-top-inset)}
+body.life-app .ribbon{display:none}
+body.life-app .topbar{position:relative;justify-content:flex-start;min-height:44px;padding:0 14px;
+  padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+body.life-app .brand-title{position:absolute;left:50%;transform:translateX(-50%)}
+body.life-app .streak-tag{display:none}
+/* 全屏记账：分类区可滚动，键盘始终贴底不被裁切 */
+body.life-app .ea-wrap{height:calc(100dvh - var(--life-top-inset));min-height:0}
+body.life-app .ea-body{min-height:0}
+body.life-app .ea-cats{min-height:0;overflow-y:auto}
+body.life-app .ea-bar,body.life-app .ea-tools,body.life-app .ea-keypad{flex:none}
+body.life-app .tabbar{padding-bottom:calc(8px + var(--life-bottom-inset))}
+body.life-app #sidebar{padding-left:calc(12px + env(safe-area-inset-left))}
+body.life-app .content{padding-bottom:calc(84px + var(--life-bottom-inset))}
+body.life-app #toast{bottom:calc(86px + var(--life-bottom-inset))}
+body.life-app .mask{padding:calc(12px + var(--life-top-inset)) 12px calc(12px + var(--life-bottom-inset))}
+body.life-app .modal{max-height:calc(100dvh - var(--life-top-inset) - var(--life-bottom-inset) - 24px)}
+/* 手机端触控热区与可读性 */
+body.life-app .top-btn{width:44px;height:44px}
+body.life-app .nav-arrow{width:44px;height:44px}
+body.life-app .ea-back{width:44px;height:44px}
+body.life-app .tab-btn .tab-ico{height:30px}
+body.life-app .es-chip button{width:28px;height:28px}
+body.life-app input:not([type=hidden]):not([type=date]),body.life-app select,body.life-app textarea{font-size:16px}
+body.life-app .sp-acc .acc-sub,body.life-app .ea-sub,body.life-app .stat-k,
+body.life-app .tab-btn,body.life-app .pay-hero .ph-s,body.life-app .mile .m-dot,
+body.life-app .badge .b-hint{font-size:11.5px}
+/* 首页连续天数胶囊（替代顶栏位置） */
+.date-line{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.home-streak{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;
+  border-radius:999px;background:var(--pink);color:var(--coral);font-size:11.5px;font-weight:700}
+/* 手机端紧凑间距模式（可在设置页切换） */
+body.life-app.compact-mode .content{padding-top:8px;padding-bottom:calc(72px + var(--life-bottom-inset))}
+body.life-app.compact-mode .body-stack{gap:10px}
+body.life-app.compact-mode .sheet{padding:12px;border-radius:16px}
+body.life-app.compact-mode .heading-row{margin-bottom:8px}
+body.life-app.compact-mode .month-bar{margin-bottom:10px}
+body.life-app.compact-mode .stat-panel{padding:9px 4px;gap:8px 2px;margin-bottom:8px}
+body.life-app.compact-mode .cal-cell{min-height:40px}
+body.life-app.compact-mode .tabbar{padding-top:4px;padding-bottom:calc(4px + var(--life-bottom-inset))}
+body.life-app.compact-mode .tab-btn .tab-ico{height:24px}
+body.life-app.compact-mode .ea-cat-ico .exp-ico{width:40px;height:40px}
+body.life-app.compact-mode .ea-sub-dot{width:28px;height:28px}
+body.life-app.compact-mode .ea-key,body.life-app.compact-mode .ea-k-ops .ea-key{height:42px}
+/* 全屏记账页自带贴底数字键盘，不额外留底栏空间 */
+body.life-app.exp-add-mode .content{padding:0}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 .field input,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px dashed var(--line);background:var(--cream);font-size:13.5px;outline:none}
@@ -1826,7 +1873,7 @@ const DEFAULT=()=>{
   const modules={work:seedWork()};
   Object.keys(MODULES).forEach(k=>{if(!Array.isArray(modules[k]))modules[k]=[];});
   return {
-  schemaVersion:8,totalXp:0,coins:0,workSeeded:true,workConfig:{...WORK_DEFAULTS},modules,
+  schemaVersion:10,totalXp:0,coins:0,workSeeded:true,workConfig:{...WORK_DEFAULTS},modules,
   savingsPlan:{medicalDefault:0,monthlyAmount:0,settlements:[],savings:[],quick:{medical:[],social:[],fund:[],savings:[]},accountAdj:{balance:0,savings:0,fund:0,medical:0}},
   expensePlan:defaultExpensePlan(),
   englishStudy:defaultEnglishStudy(),
@@ -1848,7 +1895,7 @@ const DEFAULT=()=>{
     {id:uid(),name:'放空一整天',icon:'cloud',cost:300,desc:'什么都不做也值得'},
     {id:uid(),name:'一次短途旅行',icon:'trip',cost:600,desc:'去看看别的风景'}
   ],
-  achievements:[],logs:[],theme:'light',tabbar:[...DEFAULT_TAB]
+  achievements:[],logs:[],theme:'light',uiCompact:true,tabbar:[...DEFAULT_TAB]
   };};
 /* 启动与导入共用的状态清洗：白名单字段、类型约束、导航约束、ID 与文本净化 */
 const ID_RE=/^[A-Za-z0-9_-]{1,40}$/,DATE_RE=/^\d{4}-\d{2}-\d{2}$/,YM_RE=/^\d{4}-(0[1-9]|1[0-2])$/,CATS=['学习','身体','工作','生活','心情'];
@@ -1862,7 +1909,7 @@ const cleanMoney=v=>Math.min(1e9,Math.max(0,Number(v)||0));
 const uniqYm=arr=>{const m=new Map();arr.forEach(r=>m.set(r.ym,r));return [...m.values()].sort((a,b)=>a.ym.localeCompare(b.ym));};
 function normalizeState(o){
   const s={schemaVersion:clamp(o.schemaVersion,1,99,1),totalXp:clamp(o.totalXp,0,1e9,0),coins:clamp(o.coins,0,1e9,0),
-    workSeeded:o.workSeeded!==false,theme:o.theme==='dark'?'dark':'light',
+    workSeeded:o.workSeeded!==false,theme:o.theme==='dark'?'dark':'light',uiCompact:o.uiCompact!==false,
     workConfig:{...WORK_DEFAULTS},modules:{},savingsPlan:{medicalDefault:0,monthlyAmount:0,settlements:[],savings:[],quick:{medical:[],social:[],fund:[],savings:[]},accountAdj:{balance:0,savings:0,fund:0,medical:0}},
     expensePlan:defaultExpensePlan(),
     englishStudy:defaultEnglishStudy(),
@@ -1960,7 +2007,7 @@ function normalizeState(o){
   return s;
 }
 /* 有序 schema 迁移：后续 App 化改数据模型时在此追加，旧 localStorage / 备份可平滑升级 */
-const SCHEMA_VERSION=9;
+const SCHEMA_VERSION=10;
 const MIGRATIONS=[
   /* v1→v2：新增 savingsPlan；旧版 modules.finance 记录原样保留，不自动计入新口径 */
   s=>{if(!s.savingsPlan||typeof s.savingsPlan!=='object')s.savingsPlan={medicalDefault:0,monthlyAmount:0,settlements:[],savings:[],quick:{medical:[],social:[],fund:[],savings:[]}};},
@@ -1993,7 +2040,9 @@ const MIGRATIONS=[
     const names=new Set(s.expensePlan.cats.map(c=>c.name));
     const removed=new Set(Array.isArray(s.expensePlan.removedCats)?s.expensePlan.removedCats:[]);
     if(!Array.isArray(s.expensePlan.removedCats))s.expensePlan.removedCats=[];
-    EXPENSE_CATS.forEach(m=>{if(!names.has(m.name)&&!removed.has(m.name))s.expensePlan.cats.push({name:m.name,glyph:m.glyph,icon:m.icon,subs:[...m.subs],builtin:true});});}
+    EXPENSE_CATS.forEach(m=>{if(!names.has(m.name)&&!removed.has(m.name))s.expensePlan.cats.push({name:m.name,glyph:m.glyph,icon:m.icon,subs:[...m.subs],builtin:true});});},
+  /* v9→v10：新增手机端紧凑间距开关 uiCompact（默认开启，仅 App 环境生效） */
+  s=>{if(s.uiCompact===undefined)s.uiCompact=true;}
 ];
 function migrateSchema(){
   let v=Number(state.schemaVersion)||1;
@@ -3262,11 +3311,13 @@ function renderModulePage(key){
 }
 function render(){
   document.body.classList.toggle('dark',lifeEffectiveTheme()==='dark');
+  document.body.classList.toggle('compact-mode',lifeIsApp()&&state.uiCompact!==false);
   document.body.classList.toggle('exp-add-mode',page==='expenseAdd');
   const ss=state.englishStudy.session;
   document.body.classList.toggle('eng-study',!!(page==='english'&&state.englishStudy.tab==='today'&&ss&&(ss.phase==='learn'||ss.phase==='test')));
   const now=new Date(),wd=['日','一','二','三','四','五','六'][now.getDay()];
-  document.getElementById('dateLine').textContent=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${wd}`;
+  document.getElementById('dateLine').innerHTML=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${wd}`+
+    (lifeIsApp()&&page==='home'?`<span class="home-streak">${svg('fire',12)} 连续 ${calcStreak()} 天</span>`:'');
   document.getElementById('streakTag').innerHTML=`${svg('fire',13)} 连续 ${calcStreak()} 天`;
   document.getElementById('themeBtn').innerHTML=svg(lifeEffectiveTheme()==='dark'?'sun':'sleep',17);
   document.getElementById('headingExtra').innerHTML='';
@@ -3347,7 +3398,9 @@ function render(){
   }else if(page==='settings'){
     bd.innerHTML=`<div class="sheet"><div class="sec-head"><div class="sec-title">${ico('sun',16)} 外观</div></div>
       <div class="set-row"><div class="set-main"><b>主题模式</b><span>选一个看着舒服的</span></div>
-        <div class="seg" id="themeSeg"><button data-theme="light">日间</button><button data-theme="dark">夜间</button>${lifeIsApp()?'<button data-life="followSys" id="lifeFollowSys">跟随系统</button>':''}</div></div></div>
+        <div class="seg" id="themeSeg"><button data-theme="light">日间</button><button data-theme="dark">夜间</button>${lifeIsApp()?'<button data-life="followSys" id="lifeFollowSys">跟随系统</button>':''}</div></div>
+        ${lifeIsApp()?`<div class="set-row"><div class="set-main"><b>紧凑间距</b><span>手机端一屏显示更多内容</span></div>
+          <div class="seg" id="compactSeg"><button data-life="compact" id="lifeCompactOn">紧凑</button><button data-life="compactOff" id="lifeCompactOff">舒适</button></div></div>`:''}</div>
       <div class="sheet"><div class="sec-head"><div class="sec-title">${ico('grid',16)} 底部导航栏</div>
         <span class="sec-sub">已选 ${state.tabbar.length} / ${TAB_MAX}</span></div>
         <p style="font-size:12px;color:var(--muted)">点选要显示在手机底部导航栏的页面，再点一次取消（至少 ${TAB_MIN} 个，最多 ${TAB_MAX} 个）。需保留「设置」或「更多」之一。</p>
@@ -3375,6 +3428,9 @@ function render(){
     document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('active',(b.dataset.theme==='dark')===(lifeEffectiveTheme()==='dark')));
     const fs=document.getElementById('lifeFollowSys');
     if(fs)fs.classList.toggle('active',lifeIsApp()&&lifeFollowSystem);
+    const co=document.getElementById('lifeCompactOn'),cf=document.getElementById('lifeCompactOff');
+    if(co)co.classList.toggle('active',state.uiCompact!==false);
+    if(cf)cf.classList.toggle('active',state.uiCompact===false);
   }
   lifeReportNav();
 }
@@ -3588,6 +3644,8 @@ bodyEl.addEventListener('click',e=>{
     return;
   }
   const fsBtn=e.target.closest('[data-life="followSys"]');if(fsBtn){lifeFollowSystem=true;save();render();toast('已开启跟随系统主题');return;}
+  const cpBtn=e.target.closest('[data-life="compact"]');if(cpBtn){state.uiCompact=true;save();render();toast('已开启紧凑间距');return;}
+  const cpOff=e.target.closest('[data-life="compactOff"]');if(cpOff){state.uiCompact=false;save();render();toast('已切换为舒适间距');return;}
   const themeBtn=e.target.closest('[data-theme]');if(themeBtn){lifeFollowSystem=false;state.theme=themeBtn.dataset.theme;save();render();return;}
   const delr=e.target.closest('[data-delr]');
   if(delr){state.rewards=state.rewards.filter(r=>r.id!==delr.dataset.delr);save();render();toast('奖励已删除');return;}
@@ -4235,6 +4293,15 @@ window.__lifeSystemTheme=function(dark){
   lifeSystemDark=!!dark;
   try{render();}catch(e){}
 };
+window.__lifeSystemMetrics=function(statusH){
+  var h=Math.max(0,Number(statusH)||0);
+  if(h)document.documentElement.style.setProperty('--life-status-h',h+'px');
+};
+function lifeApplyMetrics(){
+  if(lifeIsApp()&&window.LifeNative.statusBarHeight){
+    try{window.__lifeSystemMetrics(window.LifeNative.statusBarHeight());}catch(e){}
+  }
+}
 function lifeSaveFile(text,name,mime,onDone){
   if(lifeIsApp()&&window.LifeNative.saveFile){
     var id='cb'+(++lifeCbSeq);
@@ -4341,10 +4408,11 @@ window.__lifeHandleBack=function(){
   if(page!=='home'){switchPage('home');return 'true';}
   return 'false';
 };
-function lifeReportNav(){if(lifeIsApp())document.body.classList.add('life-app');}
+function lifeReportNav(){if(lifeIsApp()){document.body.classList.add('life-app');lifeApplyMetrics();}}
 if(lifeIsApp()){
   document.body.classList.add('life-app');
   lifeSystemDark=!!(window.LifeNative.isSystemDark&&window.LifeNative.isSystemDark());
+  lifeApplyMetrics();
 }
 render();
 </script>

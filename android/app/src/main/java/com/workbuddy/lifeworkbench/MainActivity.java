@@ -44,7 +44,7 @@ import java.util.UUID;
  */
 public class MainActivity extends Activity {
     private static final String ASSET_NAME = "life-growth-workbench.html";
-    private static final String APP_VERSION = "1.1";
+    private static final String APP_VERSION = "1.2";
     private static final int REQ_PICK = 1001;
     private static final int REQ_SAVE = 1002;
 
@@ -82,6 +82,7 @@ public class MainActivity extends Activity {
         progress.setMax(100);
         FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, 6);
+        pp.topMargin = statusBarHeightPx();
         progress.setLayoutParams(pp);
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#3B7A57")));
         loading.addView(progress);
@@ -118,6 +119,7 @@ public class MainActivity extends Activity {
                 progress.setProgress(100);
                 loading.postDelayed(() -> loading.setVisibility(View.GONE), 120);
                 callJs("window.__lifeSystemTheme && window.__lifeSystemTheme(" + (isSystemDark() ? "true" : "false") + ")");
+                callJs("window.__lifeSystemMetrics && window.__lifeSystemMetrics(" + statusBarHeightPx() + ")");
                 if (pendingExternalJson != null) {
                     String json = pendingExternalJson;
                     pendingExternalJson = null;
@@ -190,14 +192,19 @@ public class MainActivity extends Activity {
                 == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    /** 浅色/深色状态栏同步，同时保留系统导航栏使边缘手势返回正常工作 */
+    /** 状态栏物理高度（px），供网页在 env(safe-area-inset-top) 不可用时兜底 */
+    private int statusBarHeightPx() {
+        int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        return id > 0 ? getResources().getDimensionPixelSize(id) : 0;
+    }
+
+    /** 沉浸式透明状态栏：网页延伸到状态栏，由 CSS 安全区精确避让状态栏与挖孔；保留系统导航栏使边缘手势返回正常 */
     private void applySystemUi(boolean dark) {
         Window w = getWindow();
-        int color = Color.parseColor(dark ? "#1D1C1A" : "#FBF8F2");
-        w.setStatusBarColor(color);
-        w.setNavigationBarColor(color);
+        w.setStatusBarColor(Color.TRANSPARENT);
+        w.setNavigationBarColor(Color.parseColor(dark ? "#1E211C" : "#FCFBF6"));
         View decor = w.getDecorView();
-        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
         if (!dark) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         decor.setSystemUiVisibility(flags);
     }
@@ -208,6 +215,7 @@ public class MainActivity extends Activity {
         boolean dark = isSystemDark();
         applySystemUi(dark);
         callJs("window.__lifeSystemTheme && window.__lifeSystemTheme(" + (dark ? "true" : "false") + ")");
+        callJs("window.__lifeSystemMetrics && window.__lifeSystemMetrics(" + statusBarHeightPx() + ")");
     }
 
     @Override
@@ -441,6 +449,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean isNative() { return true; }
         @JavascriptInterface public String appVersion() { return APP_VERSION; }
         @JavascriptInterface public boolean isSystemDark() { return MainActivity.this.isSystemDark(); }
+        @JavascriptInterface public int statusBarHeight() { return MainActivity.this.statusBarHeightPx(); }
 
         @JavascriptInterface
         public void speak(String text, String lang, double rate) {
