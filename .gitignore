@@ -1,6 +1,6 @@
 # 历史备份与旧快照，不纳入仓库
-archive_v1.4/
-src/
+/archive_v1.4/
+/src/
 *.zip
 .workbuddy_memory/
 .workbuddy/
