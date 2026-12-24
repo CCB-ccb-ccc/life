@@ -10,6 +10,8 @@ import android.database.MatrixCursor;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import android.speech.tts.TextToSpeech;
@@ -19,6 +21,7 @@ import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -44,13 +47,18 @@ import java.util.UUID;
  */
 public class MainActivity extends Activity {
     private static final String ASSET_NAME = "life-growth-workbench.html";
-    private static final String APP_VERSION = "1.2";
+    private static final String APP_VERSION = "1.3";
     private static final int REQ_PICK = 1001;
     private static final int REQ_SAVE = 1002;
 
     private WebView web;
     private ProgressBar progress;
     private FrameLayout loading;
+    private TextView loadingHint;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private Runnable slowTick, timeoutTick;
+    private File loadedTarget;
+    private boolean pageReady = false;
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private String pendingSpeakText, pendingSpeakLang;
@@ -69,14 +77,16 @@ public class MainActivity extends Activity {
         applySystemUi(isSystemDark());
 
         loading = new FrameLayout(this);
-        loading.setBackgroundColor(Color.parseColor("#FBF8F2"));
+        boolean darkStart = isSystemDark();
+        loading.setBackgroundColor(Color.parseColor(darkStart ? "#1E211C" : "#FCFBF6"));
         TextView hint = new TextView(this);
-        hint.setText("我的小窝 · 正在载入…");
+        hint.setText("我的小窝 · 正在载入…\n首次载入需要几秒，请稍候");
         hint.setTextSize(15);
-        hint.setTextColor(Color.parseColor("#4B463F"));
+        hint.setTextColor(Color.parseColor(darkStart ? "#E8E3D8" : "#4B463F"));
         hint.setGravity(android.view.Gravity.CENTER);
         loading.addView(hint, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        loadingHint = hint;
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(100);
@@ -87,6 +97,7 @@ public class MainActivity extends Activity {
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#3B7A57")));
         loading.addView(progress);
         setContentView(loading);
+        scheduleLoadWatchdog();
 
         web = new WebView(this);
         WebSettings s = web.getSettings();
@@ -116,8 +127,9 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onPageFinished(WebView v, String url) {
+                pageReady = true;
                 progress.setProgress(100);
-                loading.postDelayed(() -> loading.setVisibility(View.GONE), 120);
+                hideLoading();
                 callJs("window.__lifeSystemTheme && window.__lifeSystemTheme(" + (isSystemDark() ? "true" : "false") + ")");
                 callJs("window.__lifeSystemMetrics && window.__lifeSystemMetrics(" + statusBarHeightPx() + ")");
                 if (pendingExternalJson != null) {
@@ -125,6 +137,20 @@ public class MainActivity extends Activity {
                     pendingExternalJson = null;
                     callJs("window.__lifeExternalFile && window.__lifeExternalFile(" + json + ")");
                 }
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
+                if (req != null && req.isForMainFrame() && !pageReady) showLoadError();
+            }
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail detail) {
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    pageReady = false;
+                    Toast.makeText(MainActivity.this, "页面重新载入中…", Toast.LENGTH_SHORT).show();
+                    recreate();
+                    return true;
+                }
+                return false;
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -162,19 +188,66 @@ public class MainActivity extends Activity {
         web.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) ->
                 Toast.makeText(this, "请使用页面内的导出按钮保存文件", Toast.LENGTH_SHORT).show());
 
-        // 目标文件带版本号，升级后必定重新释放内置 HTML
-        File target = new File(getFilesDir(), ASSET_NAME + ".v" + APP_VERSION);
-        try {
-            byte[] bytes = readAsset(ASSET_NAME);
-            if (!target.exists() || target.length() != bytes.length) {
-                try (FileOutputStream out = new FileOutputStream(target)) { out.write(bytes); }
+        // 目标文件带版本号，升级后必定重新释放内置 HTML；释放放后台线程，避免阻塞主线程
+        final File target = new File(getFilesDir(), ASSET_NAME + ".v" + APP_VERSION);
+        loadedTarget = target;
+        new Thread(() -> {
+            try {
+                byte[] bytes = readAsset(ASSET_NAME);
+                if (!target.exists() || target.length() != bytes.length) {
+                    try (FileOutputStream out = new FileOutputStream(target)) { out.write(bytes); }
+                }
+                runOnUiThread(() -> {
+                    if (progress != null) progress.setProgress(40);
+                    if (web != null) web.loadUrl("file://" + target.getAbsolutePath());
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (web != null) web.loadUrl("file:///android_asset/" + ASSET_NAME);
+                });
             }
-            web.loadUrl("file://" + target.getAbsolutePath());
-        } catch (Exception e) {
-            web.loadUrl("file:///android_asset/" + ASSET_NAME);
-        }
+        }, "life-asset-release").start();
 
         readExternalIntent(getIntent());
+    }
+
+    /** 载入看门狗：避免大文件解析或渲染进程异常时永久停在载入界面 */
+    private void scheduleLoadWatchdog() {
+        slowTick = () -> {
+            if (!pageReady && loading != null && loading.getVisibility() == View.VISIBLE) {
+                loadingHint.setText("正在载入词典与词书数据…\n首次启动稍慢，请再等几秒");
+                if (progress != null) progress.setProgress(85);
+            }
+        };
+        timeoutTick = () -> {
+            if (!pageReady && loading != null && loading.getVisibility() == View.VISIBLE) {
+                hideLoading();
+                Toast.makeText(this, "载入较慢，如页面空白请重启应用", Toast.LENGTH_LONG).show();
+            }
+        };
+        mainHandler.postDelayed(slowTick, 6000);
+        mainHandler.postDelayed(timeoutTick, 18000);
+    }
+
+    private void hideLoading() {
+        mainHandler.removeCallbacks(slowTick);
+        mainHandler.removeCallbacks(timeoutTick);
+        if (loading != null) loading.setVisibility(View.GONE);
+    }
+
+    private void showLoadError() {
+        mainHandler.removeCallbacks(slowTick);
+        mainHandler.removeCallbacks(timeoutTick);
+        loading.setVisibility(View.VISIBLE);
+        loadingHint.setText("载入失败，点击重试");
+        loading.setOnClickListener(v -> {
+            loading.setVisibility(View.VISIBLE);
+            loadingHint.setText("我的小窝 · 正在载入…");
+            pageReady = false;
+            scheduleLoadWatchdog();
+            if (loadedTarget != null) loadedTarget.delete();
+            recreate();
+        });
     }
 
     private byte[] readAsset(String name) throws IOException {
@@ -377,6 +450,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        mainHandler.removeCallbacks(slowTick);
+        mainHandler.removeCallbacks(timeoutTick);
         if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }
         if (web != null) web.destroy();
         super.onDestroy();
