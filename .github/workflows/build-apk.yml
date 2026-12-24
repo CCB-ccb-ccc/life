@@ -25,6 +25,8 @@ jobs:
         # ubuntu-latest 预装 Android SDK；先非交互接受许可，避免 setup-android 交互失败
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR=$(ls -1 "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)
+          [ -n "$SDKMGR" ] && export PATH="$(dirname "$SDKMGR"):$PATH"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
