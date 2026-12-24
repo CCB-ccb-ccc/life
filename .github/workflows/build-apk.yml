@@ -21,12 +21,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 配置 Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: 安装 Android 36 平台与 build-tools
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
-             sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        # ubuntu-latest 预装 Android SDK；先非交互接受许可，避免 setup-android 交互失败
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: 配置 Gradle 9.1.0
         uses: gradle/actions/setup-gradle@v4
