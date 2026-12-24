@@ -4,7 +4,7 @@
 <script data-page-node-id="3Xf8a3eV8igJFhQzd3PcER" src="/page/page_comm/inject.js"></script>
 <meta data-page-node-id="5qzK0Z9BEANmWN2PUBj3bo" charset="UTF-8">
 <meta data-page-node-id="Hk6vmbhwqmT1GZXxRR7Wlj" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-<title data-page-node-id="13rJpjXq9HMqh4eiL0xhpe" data-pnid-children="h19PexRgC0ZIeKy3hhr0xZ">我的小窝 · 模块化人生养成工作台 v1.14.4 词书乱序学习版</title>
+<title data-page-node-id="13rJpjXq9HMqh4eiL0xhpe" data-pnid-children="h19PexRgC0ZIeKy3hhr0xZ">我的小窝 · 模块化人生养成工作台 v1.14.5 侧栏文案修正版</title>
 <meta data-page-node-id="EN5VYmkeQpAX6XWOQlwQRf" content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control">
 <meta data-page-node-id="iU7cpehMmQFGOHbo5ykriz" content="no-cache" http-equiv="Pragma">
 <meta data-page-node-id="YHfA61wk8xopTrbWchUnxH" content="0" http-equiv="Expires">
@@ -2645,7 +2645,7 @@ function renderTabbar(){
     <span class="tab-ico">${svg(m.icon,19)}</span>${m.label}</button>`).join('');
 }
 function renderMenu(){
-  document.getElementById('sidebar').innerHTML=`<div class="side-hero">${LAMB}<div class="side-sub">梦悠悠</div><div class="side-name">我的小窝</div></div>
+  document.getElementById('sidebar').innerHTML=`<div class="side-hero">${LAMB}<div class="side-name">我的小窝</div></div>
     ${MENU.map(m=>`<button class="nav-item ${page===m.key?'active':''}" data-tab="${m.key}" style="--item-bg:${m.bg};--item-line:${m.line}">
       <span class="ico c-${m.color}">${svg(m.icon,16)}</span>${m.label}</button>`).join('')}`;
   renderTabbar();
