@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def lifeStore = System.getenv('LIFE_STORE_FILE')
+def hasReleaseKey = lifeStore && file(lifeStore).exists()
+
+android {
+    namespace 'com.workbuddy.lifeworkbench'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.workbuddy.lifeworkbench'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    androidResources {
+        noCompress += ['html']
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKey) {
+                storeFile file(lifeStore)
+                storePassword System.getenv('LIFE_STORE_PASSWORD')
+                keyAlias System.getenv('LIFE_KEY_ALIAS')
+                keyPassword System.getenv('LIFE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

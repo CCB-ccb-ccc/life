@@ -1,0 +1,66 @@
+name: Build Life APK (轨道 B · 云端 CI)
+
+# 双轨构建制：轨道 A 本机出 _local_ 包用于快速测试；本工作流为轨道 B，
+# 与本地共用 app/build.gradle 中的 versionName / versionCode，负责正式发布与留档。
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取源码
+        uses: actions/checkout@v4
+
+      - name: 配置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 配置 Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: 安装 Android 36 平台与 build-tools
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+             sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: 配置 Gradle 9.1.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.1.0'
+
+      - name: 准备内置 HTML 资源
+        run: mkdir -p android/app/src/main/assets &&
+             cp life-growth-workbench.html android/app/src/main/assets/life-growth-workbench.html
+
+      - name: 构建 Release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: 校验与规范归档
+        id: archive
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          VER=$(sed -n "s/^[[:space:]]*versionName[[:space:]]*'\([^']*\)'.*/\1/p" android/app/build.gradle | head -1)
+          unzip -t "$APK" > /dev/null
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          DEST="life_${VER}_ci_$(date -u +%Y%m%d_%H%M).apk"
+          cp "$APK" "$DEST"
+          echo "apk=$DEST" >> "$GITHUB_OUTPUT"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: 上传 CI 构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: life-apk-ci-${{ steps.archive.outputs.ver }}
+          path: ${{ steps.archive.outputs.apk }}
+
+      - name: 发布 Release 资产（仅推送 v* 标签时）
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.archive.outputs.apk }}

@@ -4,3 +4,11 @@ src/
 *.zip
 .workbuddy_memory/
 .workbuddy/
+# 本地签名与构建缓存，不纳入公开仓库
+local.env
+*.keystore
+*.jks
+android/app/src/main/assets/
+android/.gradle/
+android/build/
+android/app/build/
