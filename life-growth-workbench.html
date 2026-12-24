@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html data-page-node-id="4Z2KXu6qW241dwfDkZmrhZ" lang="zh-CN">
-<head data-page-node-id="pJ6Qu8a7mZk64QSHc2rpWU">
-<script data-page-node-id="3Xf8a3eV8igJFhQzd3PcER" src="/page/page_comm/inject.js"></script>
-<meta data-page-node-id="5qzK0Z9BEANmWN2PUBj3bo" charset="UTF-8">
-<meta data-page-node-id="Hk6vmbhwqmT1GZXxRR7Wlj" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-<title data-page-node-id="13rJpjXq9HMqh4eiL0xhpe" data-pnid-children="h19PexRgC0ZIeKy3hhr0xZ">我的小窝 · 模块化人生养成工作台 v1.14.6 预算余额高亮版</title>
-<meta data-page-node-id="EN5VYmkeQpAX6XWOQlwQRf" content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control">
-<meta data-page-node-id="iU7cpehMmQFGOHbo5ykriz" content="no-cache" http-equiv="Pragma">
-<meta data-page-node-id="YHfA61wk8xopTrbWchUnxH" content="0" http-equiv="Expires">
-<style data-page-node-id="B5UYDEhU0VWwvwI4kVNviy" data-pnid-children="ubCE7CRZ60lBSjyvOd0jHb">
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>我的小窝 · 模块化人生养成工作台 v1.14.7 App 原生适配版</title>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control">
+<meta content="no-cache" http-equiv="Pragma">
+<meta content="0" http-equiv="Expires">
+<style>
 :root{
   --paper:#FCFBF6; --card:#FFFFFF; --cream:#FBF8F0; --ink:#3E4A42; --muted:#9A9B90;
   --line:#E5DED1; --dot:#E8E2D5;
@@ -644,6 +643,14 @@ body.eng-study .eng-grade{padding:11px 6px}
 .modal{background:var(--card);border-radius:20px;border:1.5px dashed var(--line);width:100%;max-width:400px;
   padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.18);max-height:88vh;overflow-y:auto}
 .modal h3{font-size:16px;margin-bottom:15px}
+#lifeConfirm{place-items:center;z-index:200}
+#lifeConfirm .lc-title{font-size:16px;font-weight:800;margin-bottom:8px}
+#lifeConfirm .lc-msg{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+#lifeConfirm .lc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 刘海屏 / 手势区安全边距（App 环境） */
+body.life-app .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+body.life-app #sidebar{padding-left:calc(12px + env(safe-area-inset-left));}
+body.life-app .topbar{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 .field input,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px dashed var(--line);background:var(--cream);font-size:13.5px;outline:none}
@@ -735,32 +742,32 @@ body.dark .dict-go{color:#1E211C}
 @media(max-width:760px){.dict-word{font-size:21px}.dict-gloss{font-size:13.5px}}
 </style>
 </head>
-<body data-page-node-id="70MngY4CRrQ3oMD66hImca">
-<div data-page-node-id="A5vbftijaw28ep7A5OUeDS" class="shell">
-  <div data-page-node-id="qgI26eNbmBH3fWivjpmMPe" class="ribbon"></div>
-  <header data-page-node-id="arxTA8IeC01wWG8iy8y3KK" class="topbar">
-    <button data-page-node-id="gmkmsuRyjvRNGsaB59Ky0U" class="top-btn" id="themeBtn" title="切换主题"></button>
-    <div data-page-node-id="3khq7De0thGz9jaztOHcI5" class="brand-title"><!--pnid:wepVYrb38BHpNhbgEVyI5p-->我的小窝</div>
-    <div data-page-node-id="LYqrWlyr6L9D3OU1InZUF0" class="streak-tag" id="streakTag"></div>
+<body>
+<div class="shell">
+  <div class="ribbon"></div>
+  <header class="topbar">
+    <button class="top-btn" id="themeBtn" title="切换主题"></button>
+    <div class="brand-title">我的小窝</div>
+    <div class="streak-tag" id="streakTag"></div>
   </header>
-  <div data-page-node-id="gtQAa3ibSTkFEY4swLRTVe" class="main">
-    <aside data-page-node-id="qleYqfR4T05YHYAnRjquRW" class="sidebar" id="sidebar"></aside>
-    <main data-page-node-id="rCnZjtzNXUvW2oe4dx7kbB" class="content">
-      <div data-page-node-id="P6JeQ3T9jhHRWSN1PY1QZ2" class="date-line" id="dateLine"></div>
-      <div data-page-node-id="gTk91Af6zk7izTMK58ESWD" class="heading-row"><h2 data-page-node-id="drxVMoDtbz50PpK7R0yPJW" class="page-heading" id="pageHeading"><!--pnid:zRD3syDRKBX1UHJv3Qqbl5-->首页</h2><div data-page-node-id="S9Nyahg32imDg2koK393vs" class="heading-extra" id="headingExtra"></div></div>
-      <div data-page-node-id="CuaU3hLI5HfYk8FSu35t7J" class="body-stack" id="pageBody"></div>
+  <div class="main">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content">
+      <div class="date-line" id="dateLine"></div>
+      <div class="heading-row"><h2 class="page-heading" id="pageHeading">首页</h2><div class="heading-extra" id="headingExtra"></div></div>
+      <div class="body-stack" id="pageBody"></div>
     </main>
   </div>
-  <nav data-page-node-id="e77kGsg9kLcQfY4Anb8tcE" class="tabbar" id="tabbar"></nav>
+  <nav class="tabbar" id="tabbar"></nav>
 </div>
 
-<!--pnid:LwFyRqgTau2e9lguK4eFOu--><!-- 模块化「记一笔 / 编辑记录」 -->
-<div data-page-node-id="QgYwd4wYlthVvVWLoQepSG" class="mask" id="recordModal">
-  <div data-page-node-id="I9DA8NnjNCL61T1BIjVn76" class="modal">
-    <h3 data-page-node-id="Kp4Di0Takl2wMiVH3rdEqK" id="recordModalTitle"><!--pnid:RKGoFne92iaxlPK2ZPdQE1-->记一笔</h3>
-    <div data-page-node-id="k0y848pTqtp1w8E4m0QGH8" class="field"><label data-page-node-id="h5pl32OsfTPVlyvZC78qah"><!--pnid:JreMugzyZEj0ESRRiASeKu-->日期</label><input data-page-node-id="cldgzmkBFZlwOiFn4WcxLb" id="mDate" type="date"></div>
-    <div data-page-node-id="GqXcL0lw4ZrihyeBkzEZI2" id="recordFields"></div>
-    <div data-page-node-id="PtyuShS5br120Iujuiroev" class="modal-actions" id="recordActions"></div>
+<!-- 模块化「记一笔 / 编辑记录」 -->
+<div class="mask" id="recordModal">
+  <div class="modal">
+    <h3 id="recordModalTitle">记一笔</h3>
+    <div class="field"><label>日期</label><input id="mDate" type="date"></div>
+    <div id="recordFields"></div>
+    <div class="modal-actions" id="recordActions"></div>
   </div>
 </div>
 
@@ -834,133 +841,133 @@ body.dark .dict-go{color:#1E211C}
   </div>
 </div>
 
-<!--pnid:WqLN9wc0zEnUPuUSt79qmv--><!-- 工作 · 快速修改考勤时间 -->
-<div data-page-node-id="9KbvhHPa2jQwnrZNHaVIqZ" class="mask" id="attTimeModal">
-  <div data-page-node-id="Xw01apSsWzyYMpYvN6ne30" class="modal">
-    <h3 data-page-node-id="5xSHcrLiKy0KkHettxrv6x" id="attTimeTitle"><!--pnid:JDqfAIxLP8nL8gR7EYoptw-->修改考勤时间</h3>
-    <div data-page-node-id="UsaM4bT745OkS99DemvBS1" class="field"><label data-page-node-id="ABBcMDbiKC97EYJhaOak7J"><!--pnid:gAhSx3nxHhOblP66rjIwvl-->日期</label><input data-page-node-id="glECwPqqRCrDJcqTcWf68e" id="atDate" type="date"></div>
-    <div data-page-node-id="xxmnqmvwGbeNlKPnDndcmH" class="field"><label data-page-node-id="PAwxhSGDa91XvQO6fmjfyd"><!--pnid:5W6Ef0Tkq6apNsHQ8WMcbO-->日期类型（决定加班倍数）</label>
-      <select data-page-node-id="9ORSA9pf0cKGA1r3vBnjJ8" id="atDtype"><option data-page-node-id="sdokA1auXva5955OEkoHLL"><!--pnid:JZpT7l92grWsqcvfIAq7Qi-->工作日</option><option data-page-node-id="uubkgADO23kaGKL1bhmPLu"><!--pnid:4kA3DKwZ1n41wahVMPXSmo-->调休上班日</option><option data-page-node-id="FJgbLaRI39f4NHlnBOlq6A"><!--pnid:dPv7FXBPTrBgmTIrK7HMQC-->周末（休息日）</option><option data-page-node-id="9VL2NRwA90MREbs44Eo0TH"><!--pnid:r7oWiOh3mhZ3oN1Hinjt4T-->法定节假日（3倍）</option></select></div>
-    <div data-page-node-id="WYq3ciXJ240BUMcmHq0yAg" class="field-row">
-      <div data-page-node-id="dSRoLU9Xc7tcOMTyqqZEiL" class="field"><label data-page-node-id="painRg4NLra2MyxVu3n8lZ"><!--pnid:kPLnqFwr81571GVkGgVmFP-->上班打卡</label><input data-page-node-id="7fQHNbxAk0dXqJfFCHzJ9Z" id="atIn" type="time"></div>
-      <div data-page-node-id="92jJbm2C4INYHvOaykx18R" class="field"><label data-page-node-id="fmhS6bOC4KqV3AHwE4ZNzG"><!--pnid:SjFiQuihNyqTea4iUu7CUu-->下班打卡</label><input data-page-node-id="HcNkLVTkY8q0ifadKgbWIe" id="atOut" type="time"></div>
+<!-- 工作 · 快速修改考勤时间 -->
+<div class="mask" id="attTimeModal">
+  <div class="modal">
+    <h3 id="attTimeTitle">修改考勤时间</h3>
+    <div class="field"><label>日期</label><input id="atDate" type="date"></div>
+    <div class="field"><label>日期类型（决定加班倍数）</label>
+      <select id="atDtype"><option>工作日</option><option>调休上班日</option><option>周末（休息日）</option><option>法定节假日（3倍）</option></select></div>
+    <div class="field-row">
+      <div class="field"><label>上班打卡</label><input id="atIn" type="time"></div>
+      <div class="field"><label>下班打卡</label><input id="atOut" type="time"></div>
     </div>
-    <div data-page-node-id="3kT1CdEXydytAFORRIqdWj" class="field"><label data-page-node-id="HrW11Z7nhtev5kQKf3tsD1"><!--pnid:q9rrN7e3Ho04bcLyOOHLBi-->加班时长（小时）</label><input data-page-node-id="ce5ngdnQA1kGoJbPFtavE3" id="atOt" min="0" placeholder="按上下班时间自动计算，可手动覆盖" step="0.5" type="number"></div>
-    <div data-page-node-id="jGBgP7MClr6IzK2xvqtrbg" class="att-ot-tip"><span data-page-node-id="PgAkoRTLIDohvywUXgUJtu" id="atOtTip"><!--pnid:yVpz4EYBmCvpDWIXoh2RTr-->改上下班时间后自动重算加班</span>
-      <button data-page-node-id="hff7TTmu1MGdK8WUtRRnob" class="text-btn" id="atRecalc" type="button"><!--pnid:FlpRJpa4P6LOPTNkXPwKsC-->按时间重算</button></div>
-    <div data-page-node-id="pAWdsp07t1g1Ksn5kC2EC8" class="field"><label data-page-node-id="xb2px22HojlaTFGJ1G1nzh"><!--pnid:oAtzgyFRyYmcJwt3Ock9ru-->备注（可选）</label><input data-page-node-id="LNMoIeTs7bkmDH1ya52YkF" id="atNote" placeholder="例如：外出 / 调班" type="text"></div>
-    <div data-page-node-id="yi8jGBEuYsrAcRtzqPZcI7" class="modal-actions">
-      <button data-page-node-id="yXNSV11aLQSt8F6Gy4Mtge" class="btn btn-ghost" id="atFullEdit" style="flex:0 0 auto; padding:10px 12px"><!--pnid:H8Y11svFkUhg4NcGWNvzZb-->完整表单</button>
-      <button data-page-node-id="Vx1XY26cZTop7wfllyelpd" class="btn btn-ghost" data-close style="flex:1"><!--pnid:2YAXq6IedUpFRJSXkcyHTB-->取消</button>
-      <button data-page-node-id="P6x4HdZTLgyInSTCNR7Ig7" class="btn btn-primary" id="saveAttTime" style="flex:1"><!--pnid:RtiWXkO60tgUfRgaXTLpXm-->保存</button>
-    </div>
-  </div>
-</div>
-
-<!--pnid:FYED7UpOjNJTtwjcqAZdOZ--><!-- 工作 · 薪资参数 -->
-<div data-page-node-id="7eESDb9NmaQW0HpzDIVB6E" class="mask" id="workCfgModal">
-  <div data-page-node-id="vlWir2msPcHoN6tGDIojMb" class="modal" style="max-height:calc(100vh - 32px); overflow:auto">
-    <h3 data-page-node-id="DZebIFPO4TdYcB8TPPX0cs"><!--pnid:K4BMz1k9KNlEwaEMvKjR8F-->考勤与薪资参数</h3>
-    <p data-page-node-id="BtAvKXLM7AgrWfilmqvBnL" style="font-size:12px; color:var(--muted); margin:-6px 0 13px"><!--pnid:LXX1YMBBekH7DGmMuXN5Eo-->用于自动核算每月工资条，默认值取自你的考勤薪资表，调整后所有月份会按新参数重算。</p>
-    <div data-page-node-id="PuBhT1guA3ZleK5gMFBFFb" id="workCfgFields"></div>
-    <div data-page-node-id="BG9H7XvY9QRHUrZVjENYQG" class="modal-actions">
-      <button data-page-node-id="VjpeLppAsauHZSAituTMfP" class="btn btn-ghost" data-close><!--pnid:MUhLim4Dlvp8FxK6EDiuqa-->取消</button>
-      <button data-page-node-id="w2S6g3LofTbCMGETNCtFw0" class="btn btn-primary" id="saveWorkCfg"><!--pnid:G1Fqi7PsLPxyCnFG2Ks4Vk-->保存参数</button>
+    <div class="field"><label>加班时长（小时）</label><input id="atOt" min="0" placeholder="按上下班时间自动计算，可手动覆盖" step="0.5" type="number"></div>
+    <div class="att-ot-tip"><span id="atOtTip">改上下班时间后自动重算加班</span>
+      <button class="text-btn" id="atRecalc" type="button">按时间重算</button></div>
+    <div class="field"><label>备注（可选）</label><input id="atNote" placeholder="例如：外出 / 调班" type="text"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="atFullEdit" style="flex:0 0 auto; padding:10px 12px">完整表单</button>
+      <button class="btn btn-ghost" data-close style="flex:1">取消</button>
+      <button class="btn btn-primary" id="saveAttTime" style="flex:1">保存</button>
     </div>
   </div>
 </div>
 
-<!--pnid:gYyMyYQakUmleC1fr78C4I--><!-- 添加任务 -->
-<div data-page-node-id="aKhMGlgklLYXQDPosNOKQh" class="mask" id="taskModal">
-  <div data-page-node-id="yLjlcRDDusAwIqPb9hkuJq" class="modal">
-    <h3 data-page-node-id="28558aRh7pbtOSjKdkMGW1"><!--pnid:HaJAPAjQcEPAlSCKaywy4q-->添加一个养成任务</h3>
-    <div data-page-node-id="qLxPc3kQTQ9sMo0iHXxszL" class="field"><label data-page-node-id="aEs0P0CzkNDXEWuNiV6iqP"><!--pnid:2RduksEygWPoFBQmXxgoSA-->任务名称</label><input data-page-node-id="mA6npHvUqDnC977epRe3Rr" id="tName" maxlength="30" placeholder="例如：读 20 分钟书"></div>
-    <div data-page-node-id="JeLdS07BehhklEN8hePDDH" class="field"><label data-page-node-id="sC0WBN7hYKJfa6WTbxtF2A"><!--pnid:7nVvAizisqistyuWt0TXLr-->选择图标</label><div data-page-node-id="hQOOItzmEVmTPuULIOVl5f" class="picker" id="taskPicker"></div></div>
-    <div data-page-node-id="TaGvzYwbFhj1eEyLGaa0NK" class="field"><label data-page-node-id="uuXWrZNSnpemVhn4yKGHaR"><!--pnid:Oyzu5VN85biZYonhCGs9HY-->所属计划分类</label><select data-page-node-id="e3rF4lZqmxEChqhL5Jiw0m" id="tCat">
-      <option data-page-node-id="xFXDaq3JnvqnvrLDkjE2Y7" value="学习"><!--pnid:sUaeJjXgCQBnzU0srzLHEw-->学习</option><option data-page-node-id="0oE8qdZO5niQH9PxjNBuOT" value="身体"><!--pnid:q3zoyekxVZoGm8CVbNBrgH-->身体</option>
-      <option data-page-node-id="yRiENMxoNvCrBsyuCayNSe" value="工作"><!--pnid:49d9449TqZgS2TsZsPVxVm-->工作</option><option data-page-node-id="dnXfxedSt7r48yyxPk70YG" value="生活"><!--pnid:Ehh02QTCuDH1Tc4VlBpxN1-->生活</option>
-      <option data-page-node-id="G9bX6eMnU0zbFdMEytZSUe" value="心情"><!--pnid:MT0ByfFmdr2h0OVUL0DrJ5-->心情</option>
+<!-- 工作 · 薪资参数 -->
+<div class="mask" id="workCfgModal">
+  <div class="modal" style="max-height:calc(100vh - 32px); overflow:auto">
+    <h3>考勤与薪资参数</h3>
+    <p style="font-size:12px; color:var(--muted); margin:-6px 0 13px">用于自动核算每月工资条，默认值取自你的考勤薪资表，调整后所有月份会按新参数重算。</p>
+    <div id="workCfgFields"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="saveWorkCfg">保存参数</button>
+    </div>
+  </div>
+</div>
+
+<!-- 添加任务 -->
+<div class="mask" id="taskModal">
+  <div class="modal">
+    <h3>添加一个养成任务</h3>
+    <div class="field"><label>任务名称</label><input id="tName" maxlength="30" placeholder="例如：读 20 分钟书"></div>
+    <div class="field"><label>选择图标</label><div class="picker" id="taskPicker"></div></div>
+    <div class="field"><label>所属计划分类</label><select id="tCat">
+      <option value="学习">学习</option><option value="身体">身体</option>
+      <option value="工作">工作</option><option value="生活">生活</option>
+      <option value="心情">心情</option>
     </select></div>
-    <div data-page-node-id="zzJ03fdhrFzhCNQBE7AWnV" class="field-row">
-      <div data-page-node-id="227ZzjpLluVHPJiLHJtPId" class="field"><label data-page-node-id="cPG1gJAW3gYjIpIz8v4alL"><!--pnid:tuIvXmtEhgDdARUfn3rYh4-->经验值 XP</label><input data-page-node-id="UChRBquziE95YimPCUZ3vy" id="tXp" max="500" min="1" type="number" value="20"></div>
-      <div data-page-node-id="8VZiyJWdrv5ja1YYnDrrYt" class="field"><label data-page-node-id="cQ9QKclRnejC9ZGKZ9Va3p"><!--pnid:7zkYmxcvpYLxicwXFUNC0j-->金币</label><input data-page-node-id="jVlS4u4akEJx0wwqT1oE9i" id="tCoin" max="500" min="0" type="number" value="10"></div>
+    <div class="field-row">
+      <div class="field"><label>经验值 XP</label><input id="tXp" max="500" min="1" type="number" value="20"></div>
+      <div class="field"><label>金币</label><input id="tCoin" max="500" min="0" type="number" value="10"></div>
     </div>
-    <div data-page-node-id="ccB0FpFdAh1j7fnGTIc0T3" class="modal-actions">
-      <button data-page-node-id="2rBvGPjMncS7ZPM5yBdFmW" class="btn btn-ghost" data-close><!--pnid:ymBbxUmheOCEJRNqzj2nf4-->取消</button>
-      <button data-page-node-id="LyYMcf5QxdOlfhZw4CtzRv" class="btn btn-primary" id="saveTask"><!--pnid:tJrOtPTZVEqB0jBq4IQfpH-->保存任务</button>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="saveTask">保存任务</button>
     </div>
   </div>
 </div>
 
-<!--pnid:cojwgCgMVJm0EhWbyGYm0B--><!-- 长按编辑任务 -->
-<div data-page-node-id="j0vGmh9CZ0dcARIXulDdnP" class="mask" id="editTaskModal">
-  <div data-page-node-id="kcGhKcyueEWmLgEstF3vfy" class="modal">
-    <h3 data-page-node-id="U7ywOtCVqnOsCjQVQUfrW0"><!--pnid:EUk8vw2V6sW2yPA0nWk2mv-->编辑任务</h3>
-    <div data-page-node-id="XE02zRWDbBmv8Lg6jYTmmj" class="field"><label data-page-node-id="TpbGW1ldD7DAp0JSCcdv45"><!--pnid:xbChhSUbBFnA2RsZgrWn3R-->任务名称</label><input data-page-node-id="eB4acYnZPAmX1W5sC9FJaG" id="eName" maxlength="30"></div>
-    <div data-page-node-id="MhORp8nq2Tfte6tW8pQtPB" class="field"><label data-page-node-id="sgh0pB8ZCdRrR1YtUs0VDu"><!--pnid:oe5C61yhumGELE7XRjyXEC-->选择图标</label><div data-page-node-id="q5fx8t9ko8ugEU84R1hdtC" class="picker" id="editPicker"></div></div>
-    <div data-page-node-id="6ttISOSovQQLMcdccbCzTI" class="field"><label data-page-node-id="PaLko68OXn8L9LzwWoVu3M"><!--pnid:CH60WIQmd91u73VcUr55Sy-->所属计划分类</label><select data-page-node-id="XN74Ym0QtonK9TujBQvKGt" id="eCat">
-      <option data-page-node-id="yF0fANOt7QoVD9PdgnMFBS" value="学习"><!--pnid:Sz1mdB4jh643DJhbXBKSh9-->学习</option><option data-page-node-id="GLvAylBT1N4TPD6x09mqGL" value="身体"><!--pnid:IVHSW3gfC8Wn0lpVxMr8Zm-->身体</option>
-      <option data-page-node-id="5PXmxLXIgAq5NHxnSxJcyq" value="工作"><!--pnid:WJIxTn1cP0kMmRzxqBeTiu-->工作</option><option data-page-node-id="NlvcL4ZuQ59hsSDhnm0qa2" value="生活"><!--pnid:hZHpr3tceI2tLOGLoYVvJa-->生活</option>
-      <option data-page-node-id="za6siAa9jCnJUcAQmLdatU" value="心情"><!--pnid:ugGPea8KSGaWwIyb1cuypq-->心情</option>
+<!-- 长按编辑任务 -->
+<div class="mask" id="editTaskModal">
+  <div class="modal">
+    <h3>编辑任务</h3>
+    <div class="field"><label>任务名称</label><input id="eName" maxlength="30"></div>
+    <div class="field"><label>选择图标</label><div class="picker" id="editPicker"></div></div>
+    <div class="field"><label>所属计划分类</label><select id="eCat">
+      <option value="学习">学习</option><option value="身体">身体</option>
+      <option value="工作">工作</option><option value="生活">生活</option>
+      <option value="心情">心情</option>
     </select></div>
-    <div data-page-node-id="RAtC8P3sSjB4KBGmpkeCF8" class="field-row">
-      <div data-page-node-id="TbBPjR2stPczygzLexGM7A" class="field"><label data-page-node-id="hIsqgosSexLWTIOFjpTzrt"><!--pnid:euXaHSVmqJdf3kW9QdpXzb-->经验值 XP</label><input data-page-node-id="0MfEhZds84WIOqG8tjsdfw" id="eXp" max="500" min="1" type="number"></div>
-      <div data-page-node-id="fRFplpSGWuFHvLhNDlbCq6" class="field"><label data-page-node-id="iYFGOVAUrzwKseyqwZ2oDj"><!--pnid:BqbcCNGRRNmXymCUeKuWnK-->金币</label><input data-page-node-id="LjREhFa79Gr5zmMAsvkj7p" id="eCoin" max="500" min="0" type="number"></div>
+    <div class="field-row">
+      <div class="field"><label>经验值 XP</label><input id="eXp" max="500" min="1" type="number"></div>
+      <div class="field"><label>金币</label><input id="eCoin" max="500" min="0" type="number"></div>
     </div>
-    <div data-page-node-id="sGu3RHkaYeGg0eK79JZuFK" class="modal-actions">
-      <button data-page-node-id="mQ7sq4HddAvqdC2n7cZ7pI" class="btn btn-ghost danger" id="deleteEditBtn" style="flex:0 0 auto; padding:10px 14px"><!--pnid:XRCY0ZRoV9ZLjFCkJrXa33-->删除</button>
-      <button data-page-node-id="oQhCXoWgSDBatsjM2J9u0U" class="btn btn-ghost" data-close><!--pnid:Y3Pnr4qnydS76oaqJW9jmS-->取消</button>
-      <button data-page-node-id="uXzK3WyGazjEKpXs9iU2XD" class="btn btn-primary" id="saveEditBtn"><!--pnid:j8bFL8VCQ7sdhRrnWolkkP-->保存修改</button>
-    </div>
-  </div>
-</div>
-
-<!--pnid:kFFzx7UEl5T2KKglonJPYC--><!-- 添加奖励 -->
-<div data-page-node-id="oYDTrgjD3D0BN8UfTLCHXa" class="mask" id="rewardModal">
-  <div data-page-node-id="F2yvsoy9Rk8FZteTxzdCaJ" class="modal">
-    <h3 data-page-node-id="AAl9mJLpfbdNafaYdKvT3K"><!--pnid:HBfOvjA3DvRQgKLltmKIF7-->添加一个犒赏</h3>
-    <div data-page-node-id="nebhOmEjODXvSY0xSBRR1w" class="field"><label data-page-node-id="ERYACczY7VUshnd5XlBeyP"><!--pnid:WYzQ3h4HasgLlZTAg4AzSF-->奖励名称</label><input data-page-node-id="9uFIvFR0LeTsnzOnnrsTW2" id="rName" maxlength="30" placeholder="例如：一束花"></div>
-    <div data-page-node-id="gVnpyKnwN3ik6dRABs2qq8" class="field"><label data-page-node-id="abf5fa9lpn13CIoEEy9at0"><!--pnid:tzx6qe4SghwUEprLLcpAcE-->选择图标</label><div data-page-node-id="1EfjQbAR5Tjqw73EGqgXfl" class="picker" id="rewardPicker"></div></div>
-    <div data-page-node-id="pIZJW4rbaCArJiuzA8M8dj" class="field"><label data-page-node-id="lGiztPPpTX7fibPUIJGbn0"><!--pnid:Si4xzz09FLSkzmJhBc7Bmy-->需要金币</label><input data-page-node-id="8zlzgbJGAapaLMjVDDmjMJ" id="rCost" max="99999" min="1" type="number" value="80"></div>
-    <div data-page-node-id="C3gYLezoScqrphST5jMtzQ" class="field"><label data-page-node-id="qCV59Z7gtBav8VwIHoFlJD"><!--pnid:ltVFoqSOEnsnzLUGn2fmsG-->一句话备注（可选）</label><input data-page-node-id="b98KqiiOvn2VQwbJVTmFVj" id="rDesc" maxlength="40"></div>
-    <div data-page-node-id="bdV0kVTypBKL4iyvsYG59q" class="modal-actions">
-      <button data-page-node-id="UesVbsMNxuzFRjciOwuREn" class="btn btn-ghost" data-close><!--pnid:pNbksnyzrkxDbRW4DxlQ5I-->取消</button>
-      <button data-page-node-id="2xbUPei9smq6iMXOUn4nAy" class="btn btn-primary" id="saveReward"><!--pnid:pV68eEq5v48sZDv5pmh047-->保存奖励</button>
+    <div class="modal-actions">
+      <button class="btn btn-ghost danger" id="deleteEditBtn" style="flex:0 0 auto; padding:10px 14px">删除</button>
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="saveEditBtn">保存修改</button>
     </div>
   </div>
 </div>
 
-<!--pnid:iTBKVfORAX57YbohboUbuJ--><!-- 英语 · 添加自定义单词 -->
-<div data-page-node-id="2vfPyFaouqtGtGweb26Nr3" class="mask" id="engAddModal">
-  <div data-page-node-id="5IMDkVSQ0RhZTq3BYdvPcF" class="modal">
-    <h3 data-page-node-id="DKEPRKcyQCmk3VeyqfQDnW"><!--pnid:OiEjzSy6NZXhRl6S5tmG4d-->添加一个生词</h3>
-    <div data-page-node-id="vsUGX5rr3wyYZMJrWwKa3K" class="field-row">
-      <div data-page-node-id="cjdWqNOpHahj7lFixl8JrW" class="field"><label data-page-node-id="gmuJ7oQqHq52WiM9gFOfPG"><!--pnid:VqgCkYbLiWDLsLSNHn8rf5-->单词 *</label><input data-page-node-id="8ni6wi5oH4Vs7wdaNZqMmT" id="ewWord" placeholder="例如：grounding"></div>
-      <div data-page-node-id="hR0kEdozcNkhblRtKFg5Rc" class="field"><label data-page-node-id="XI044wz6lboqron20nbrRF"><!--pnid:i05SuowwZ7LJcZJzeV0GD7-->音标</label><input data-page-node-id="kOLGoXRj2R3AVNfuxZhgbA" id="ewPh" placeholder="/ˈɡraʊndɪŋ/"></div>
-    </div>
-    <div data-page-node-id="EYx5QgarzlgzR3PJbSSEHr" class="field-row">
-      <div data-page-node-id="slXlVyTg59j7rG5TTaREtH" class="field"><label data-page-node-id="pU3QJPcFu2i9nJv5qgq947"><!--pnid:JWqvZ8Bd2cyCLT77LvsQdm-->词性</label><input data-page-node-id="SVctiFhExnvkkjepSxzgNG" id="ewPos" placeholder="n. / vt. / adj."></div>
-      <div data-page-node-id="4It16ZhVkz2tha5fSqE8al" class="field"><label data-page-node-id="FeQaiAyPmrvNHURpDW5n1u"><!--pnid:CX4QYiQPzHMwqk1tmwBOFh-->中文释义 *</label><input data-page-node-id="eu1OPfLBv9Nn2trJ9EntGN" id="ewMean" placeholder="接地"></div>
-    </div>
-    <div data-page-node-id="ObEKcYusgK6mj2nIrXqbbc" class="field"><label data-page-node-id="Nrgf2X1AuUsWFJHC1VFwxR"><!--pnid:5SX66eNFcHgP2Vt8iQCDCd-->例句</label><input data-page-node-id="YJf9kngZVDv1iHSLax3ERF" id="ewEx" placeholder="Proper grounding protects personnel."></div>
-    <div data-page-node-id="EnfoaEmkQTwWDISn8h3r5k" class="field"><label data-page-node-id="4q29ACT2U7hZhL6yz7urSv"><!--pnid:cewqgXWYwGHjrtl1aCmJGs-->例句翻译</label><input data-page-node-id="N9focukVukD60b4bwQp0Em" id="ewTr" placeholder="正确接地可保护人员。"></div>
-    <div data-page-node-id="L6GqdshCYz8IfSBIiqxBII" class="field"><label data-page-node-id="cZYrDXDk8USPF6a3xuozCs"><!--pnid:AL0vaw9cCcG5qsHbgN6lKy-->常用搭配 / 助记（可选）</label><input data-page-node-id="KvDuMl8Folh83XzlYDhARe" id="ewColl" placeholder="protective grounding"></div>
-    <div data-page-node-id="CaUiK314UPTekJtZFW6dsu" class="modal-actions">
-      <button data-page-node-id="lljAzsB4X4OEhfwlCnmbfN" class="btn btn-ghost" data-close><!--pnid:lbOYoxzRXvQ2dVzXaaCPfv-->取消</button>
-      <button data-page-node-id="GLfKjNmMJ4STsaKS7BHiFU" class="btn btn-primary" data-eng="saveCustom"><!--pnid:K8fLBuS756s7Hm5JQoe8fm-->加入词库</button>
+<!-- 添加奖励 -->
+<div class="mask" id="rewardModal">
+  <div class="modal">
+    <h3>添加一个犒赏</h3>
+    <div class="field"><label>奖励名称</label><input id="rName" maxlength="30" placeholder="例如：一束花"></div>
+    <div class="field"><label>选择图标</label><div class="picker" id="rewardPicker"></div></div>
+    <div class="field"><label>需要金币</label><input id="rCost" max="99999" min="1" type="number" value="80"></div>
+    <div class="field"><label>一句话备注（可选）</label><input id="rDesc" maxlength="40"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="saveReward">保存奖励</button>
     </div>
   </div>
 </div>
 
-<!--pnid:Rt86XqRLkiftHQhcHHVoP1--><!-- 英语 · 批量导入词表 -->
-<div data-page-node-id="hLCISeATCWMFdUZmAcJ7MB" class="mask" id="engImportModal">
-  <div data-page-node-id="zN2SsQbNk308BuZg59bWu0" class="modal">
-    <h3 data-page-node-id="o3jsm2OXV8sKyysMhtJfDB"><!--pnid:r4Aa3QG15FvYtmn0Mf3b1L-->批量导入自定义词表</h3>
-    <p data-page-node-id="NYTeluoys8GWJmLkfZVCVg" style="font-size:12px; color:var(--muted); margin:-6px 0 12px"><!--pnid:fE65L9sZ4bQ7nraTq2RXnK-->每行一个词，用竖线分隔：<b data-page-node-id="tCyhOkZmLIj7jWycgjuRPq"><!--pnid:sntBnlGJn2MmCSPwmycqd4-->单词 | 中文释义 | 例句 | 翻译</b><!--pnid:tnW9534g72l4v0eRDBD7cU-->（后两项可省略）。导入后可在「词书」页切换到自定义词表学习。</p>
-    <div data-page-node-id="bCdyQF698SoOXeV2w6N5oL" class="field"><textarea data-page-node-id="ZJHUxCENjD4rmNGwE68gyW" id="engImportText" placeholder="breaker | 断路器 | The circuit breaker trips automatically. | 断路器自动跳闸。&#10;stator | 定子 | The stator produces a rotating field. | 定子产生旋转磁场。" rows="8" style="width:100%; padding:10px; border-radius:10px; border:1px dashed var(--line); background:var(--cream); font-size:12.5px; resize:vertical; outline:none"></textarea></div>
-    <div data-page-node-id="NoZvGmoQBle3s8UbOsujl1" class="modal-actions">
-      <button data-page-node-id="mMf8SPFPtHXzPIjhJ9Lcsm" class="btn btn-ghost" data-close><!--pnid:NzGAMubB2qcVQYuWl9rBeu-->取消</button>
-      <button data-page-node-id="MwWel3vVUuljPejzpsaN6d" class="btn btn-primary" data-eng="saveImport"><!--pnid:7NaVGC0evUTw1OGZfpdSEq-->导入词表</button>
+<!-- 英语 · 添加自定义单词 -->
+<div class="mask" id="engAddModal">
+  <div class="modal">
+    <h3>添加一个生词</h3>
+    <div class="field-row">
+      <div class="field"><label>单词 *</label><input id="ewWord" placeholder="例如：grounding"></div>
+      <div class="field"><label>音标</label><input id="ewPh" placeholder="/ˈɡraʊndɪŋ/"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>词性</label><input id="ewPos" placeholder="n. / vt. / adj."></div>
+      <div class="field"><label>中文释义 *</label><input id="ewMean" placeholder="接地"></div>
+    </div>
+    <div class="field"><label>例句</label><input id="ewEx" placeholder="Proper grounding protects personnel."></div>
+    <div class="field"><label>例句翻译</label><input id="ewTr" placeholder="正确接地可保护人员。"></div>
+    <div class="field"><label>常用搭配 / 助记（可选）</label><input id="ewColl" placeholder="protective grounding"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" data-eng="saveCustom">加入词库</button>
+    </div>
+  </div>
+</div>
+
+<!-- 英语 · 批量导入词表 -->
+<div class="mask" id="engImportModal">
+  <div class="modal">
+    <h3>批量导入自定义词表</h3>
+    <p style="font-size:12px; color:var(--muted); margin:-6px 0 12px">每行一个词，用竖线分隔：<b>单词 | 中文释义 | 例句 | 翻译</b>（后两项可省略）。导入后可在「词书」页切换到自定义词表学习。</p>
+    <div class="field"><textarea id="engImportText" placeholder="breaker | 断路器 | The circuit breaker trips automatically. | 断路器自动跳闸。&#10;stator | 定子 | The stator produces a rotating field. | 定子产生旋转磁场。" rows="8" style="width:100%; padding:10px; border-radius:10px; border:1px dashed var(--line); background:var(--cream); font-size:12.5px; resize:vertical; outline:none"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" data-eng="saveImport">导入词表</button>
     </div>
   </div>
 </div>
@@ -976,9 +983,14 @@ body.dark .dict-go{color:#1E211C}
   </div>
 </div>
 
-<div data-page-node-id="CuLW8LF0LqpaeYFMaCFpVE" id="toast"></div>
+<div id="toast"></div>
+<div id="lifeConfirm" class="mask"><div class="modal">
+  <div class="lc-title" id="lcTitle">确认</div>
+  <div class="lc-msg" id="lcMsg"></div>
+  <div class="lc-btns"><button class="btn btn-ghost" id="lcNo">取消</button><button class="btn btn-primary" id="lcYes">确定</button></div>
+</div></div>
 
-<script data-page-node-id="a3fySMFYZciVNSt4XfOHdR" data-pnid-children="QCpoiEpjMePt72L3RKKbcL">
+<script>
 /* ---------- 图标 ---------- */
 const PATHS={
   home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/>',
@@ -1421,11 +1433,16 @@ function engGrade(id,grade){
 }
 function engSpeak(text,accent){
   if(!text)return;
+  const lang=accent||state.englishStudy.accent;
+  if(lifeIsApp()&&window.LifeNative&&window.LifeNative.speak){
+    try{window.LifeNative.speak(String(text),lang,.88);}catch(e){toast('语音朗读不可用');}
+    return;
+  }
   if(!('speechSynthesis'in window)){toast('当前浏览器不支持语音朗读');return;}
   try{
     window.speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
-    u.lang=accent||state.englishStudy.accent;u.rate=.88;u.pitch=1;
+    u.lang=lang;u.rate=.88;u.pitch=1;
     window.speechSynthesis.speak(u);
   }catch(e){toast('语音朗读不可用');}
 }
@@ -3244,14 +3261,14 @@ function renderModulePage(key){
   return html+recordLists(key,recs,ym);
 }
 function render(){
-  document.body.classList.toggle('dark',state.theme==='dark');
+  document.body.classList.toggle('dark',lifeEffectiveTheme()==='dark');
   document.body.classList.toggle('exp-add-mode',page==='expenseAdd');
   const ss=state.englishStudy.session;
   document.body.classList.toggle('eng-study',!!(page==='english'&&state.englishStudy.tab==='today'&&ss&&(ss.phase==='learn'||ss.phase==='test')));
   const now=new Date(),wd=['日','一','二','三','四','五','六'][now.getDay()];
   document.getElementById('dateLine').textContent=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${wd}`;
   document.getElementById('streakTag').innerHTML=`${svg('fire',13)} 连续 ${calcStreak()} 天`;
-  document.getElementById('themeBtn').innerHTML=svg(state.theme==='dark'?'sun':'sleep',17);
+  document.getElementById('themeBtn').innerHTML=svg(lifeEffectiveTheme()==='dark'?'sun':'sleep',17);
   document.getElementById('headingExtra').innerHTML='';
   document.getElementById('pageHeading').textContent=MODULES[page]?MODULES[page].title:(TITLE[page]||'首页');
   renderMenu();
@@ -3330,7 +3347,7 @@ function render(){
   }else if(page==='settings'){
     bd.innerHTML=`<div class="sheet"><div class="sec-head"><div class="sec-title">${ico('sun',16)} 外观</div></div>
       <div class="set-row"><div class="set-main"><b>主题模式</b><span>选一个看着舒服的</span></div>
-        <div class="seg" id="themeSeg"><button data-theme="light">日间</button><button data-theme="dark">夜间</button></div></div></div>
+        <div class="seg" id="themeSeg"><button data-theme="light">日间</button><button data-theme="dark">夜间</button>${lifeIsApp()?'<button data-life="followSys" id="lifeFollowSys">跟随系统</button>':''}</div></div></div>
       <div class="sheet"><div class="sec-head"><div class="sec-title">${ico('grid',16)} 底部导航栏</div>
         <span class="sec-sub">已选 ${state.tabbar.length} / ${TAB_MAX}</span></div>
         <p style="font-size:12px;color:var(--muted)">点选要显示在手机底部导航栏的页面，再点一次取消（至少 ${TAB_MIN} 个，最多 ${TAB_MAX} 个）。需保留「设置」或「更多」之一。</p>
@@ -3355,8 +3372,11 @@ function render(){
         <b>记一笔</b>：在每个模块页录入数据，自动汇总月/年指标并在日历标出日期。<br>
         <b>计划与成长</b>：计划页打卡、模块页记录都会累积经验与金币，用来升级成长树和兑换犒赏。<br>
         <b>编辑</b>：长按任务或模块记录可修改内容，点按计划任务可打卡。</div></div>`;
-    document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('active',(b.dataset.theme==='dark')===(state.theme==='dark')));
+    document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('active',(b.dataset.theme==='dark')===(lifeEffectiveTheme()==='dark')));
+    const fs=document.getElementById('lifeFollowSys');
+    if(fs)fs.classList.toggle('active',lifeIsApp()&&lifeFollowSystem);
   }
+  lifeReportNav();
 }
 function switchPage(key){
   if(page==='english'&&key!=='english'&&engSettleSession())save();
@@ -3555,15 +3575,20 @@ bodyEl.addEventListener('click',e=>{
     else if(a==='addReward'){pickedRewardIcon='flower';renderPicker('rewardPicker',pickedRewardIcon,k=>pickedRewardIcon=k);
       document.getElementById('rewardModal').classList.add('open');}
     else if(a==='workCfg')openWorkCfg();
-    else if(a==='export'){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-      const a2=document.createElement('a');a2.href=URL.createObjectURL(blob);a2.download=`我的小窝-${today()}.json`;
-      a2.click();URL.revokeObjectURL(a2.href);toast('备份已导出');}
-    else if(a==='import')document.getElementById('importFile').click();
-    else if(a==='reset'){if(confirm('确定清空所有模块与记录，恢复初始状态吗？')){
-      state=DEFAULT();Object.keys(MODULES).forEach(k=>{if(!Array.isArray(state.modules[k]))state.modules[k]=[];});save();render();toast('已重置为初始状态');}}
+    else if(a==='export')lifeExportFlow(JSON.stringify(state,null,2),`我的小窝-${today()}.json`,'application/json','备份已导出');
+    else if(a==='import')lifePickFile('.json,application/json',r=>{
+      try{const obj=JSON.parse(r.text);if(!obj||!Array.isArray(obj.tasks))throw new Error('bad');
+        state=normalizeState(obj);migrateSchema();migrateWork();settleSavings();save();render();toast('备份已恢复');}
+      catch(err){toast('文件格式不正确');}
+    },true);
+    else if(a==='reset'){lifeConfirm('重置数据','确定清空所有模块与记录，恢复初始状态吗？').then(ok=>{
+      if(!ok)return;
+      state=DEFAULT();Object.keys(MODULES).forEach(k=>{if(!Array.isArray(state.modules[k]))state.modules[k]=[];});save();render();toast('已重置为初始状态');
+    });}
     return;
   }
-  const themeBtn=e.target.closest('[data-theme]');if(themeBtn){state.theme=themeBtn.dataset.theme;save();render();return;}
+  const fsBtn=e.target.closest('[data-life="followSys"]');if(fsBtn){lifeFollowSystem=true;save();render();toast('已开启跟随系统主题');return;}
+  const themeBtn=e.target.closest('[data-theme]');if(themeBtn){lifeFollowSystem=false;state.theme=themeBtn.dataset.theme;save();render();return;}
   const delr=e.target.closest('[data-delr]');
   if(delr){state.rewards=state.rewards.filter(r=>r.id!==delr.dataset.delr);save();render();toast('奖励已删除');return;}
   const buy=e.target.closest('[data-buy]');
@@ -3587,7 +3612,7 @@ bodyEl.addEventListener('click',e=>{
     checkBadges();save();render();
   }
 });
-document.getElementById('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';save();render();});
+document.getElementById('themeBtn').addEventListener('click',()=>{lifeFollowSystem=false;state.theme=lifeEffectiveTheme()==='dark'?'light':'dark';save();render();});
 const closeAll=()=>document.querySelectorAll('.mask').forEach(m=>m.classList.remove('open'));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
 document.querySelectorAll('.mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll();}));
@@ -3823,11 +3848,9 @@ function csvRows(text){
 }
 function expIoReadFile(file){
   return new Promise((resolve,reject)=>{
-    const fr=new FileReader();
-    fr.onerror=()=>reject(new Error('文件读取失败'));
-    fr.onload=()=>{
+    const handle=ab=>{
       try{
-        const ab=fr.result,b=new Uint8Array(ab);
+        const b=new Uint8Array(ab);
         let rows;
         if(b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0){rows=xlsRows(ab);expIoFileKind='xls';}
         else{
@@ -3842,8 +3865,21 @@ function expIoReadFile(file){
         resolve({headers,rows:rows.slice(1),name:file.name||'账单'});
       }catch(e){reject(e);}
     };
+    if(file&&file.__ab){handle(file.__ab);return;}
+    const fr=new FileReader();
+    fr.onerror=()=>reject(new Error('文件读取失败'));
+    fr.onload=()=>handle(fr.result);
     fr.readAsArrayBuffer(file);
   });
+}
+async function expIoHandleFile(f){
+  const el=document.getElementById('eiPreview');
+  el.innerHTML='<div class="ei-hint">正在解析 '+esc(f.name)+' …</div>';
+  try{
+    const data=await expIoReadFile(f);
+    expIoRows=expIoMap(data.headers,data.rows);expIoName=data.name;
+    expIoPreview();toast(`已解析 ${expIoRows.list.length} 条（${expIoFileKind.toUpperCase()}）`);
+  }catch(err){expIoRows=null;el.innerHTML='<div class="ei-hint">解析失败：'+esc(err.message||String(err))+'</div>';toast('账单解析失败');}
 }
 /* --- 账单行 → expensePlan.records（稳定 id 便于重复导入去重） --- */
 const expIoHash=s=>{let h=0x811c9dc5;
@@ -3931,9 +3967,7 @@ function expIoCsv(recs){
   return '\uFEFF'+lines.join('\r\n');
 }
 function expIoDownload(text,name){
-  const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  lifeExportFlow(text,name,'text/csv;charset=utf-8',null);
 }
 function expIoExport(monthOnly){
   const recs=(monthOnly?state.expensePlan.records.filter(r=>r.date.startsWith(expYm)):state.expensePlan.records)
@@ -3941,7 +3975,7 @@ function expIoExport(monthOnly){
   if(!recs.length){toast('当前范围没有可导出的流水');return;}
   const d=new Date(),stamp=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}`;
   expIoDownload(expIoCsv(recs),`账单_${stamp}${monthOnly?'_'+expYm:''}.csv`);
-  toast(`已导出 ${recs.length} 条（账单同结构 CSV）`);
+  toast(`已生成 ${recs.length} 条账单（账单同结构 CSV）`);
 }
 /* 支出账本：独立记账页、自定义键盘与分类管理 */
 function openExpAdd(id=null){
@@ -4154,15 +4188,16 @@ function handleExpAction(a,el){
   if(a==='manageCats'){renderExpCatList();document.getElementById('expCatModal').classList.add('open');return;}
 }
 /* 账单导入 / 导出：文件选择、预览、导入与导出 */
+document.getElementById('eiFile').addEventListener('click',e=>{
+  if(!lifeIsApp())return;
+  e.preventDefault();
+  lifePickFile('.xls,.csv,.txt,application/vnd.ms-excel,text/csv,text/plain',r=>{
+    expIoHandleFile({name:r.name,__ab:lifeBase64ToBytes(r.base64).buffer});
+  });
+});
 document.getElementById('eiFile').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  const el=document.getElementById('eiPreview');
-  el.innerHTML='<div class="ei-hint">正在解析 '+esc(f.name)+' …</div>';
-  try{
-    const data=await expIoReadFile(f);
-    expIoRows=expIoMap(data.headers,data.rows);expIoName=data.name;
-    expIoPreview();toast(`已解析 ${expIoRows.list.length} 条（${expIoFileKind.toUpperCase()}）`);
-  }catch(err){expIoRows=null;el.innerHTML='<div class="ei-hint">解析失败：'+esc(err.message||String(err))+'</div>';toast('账单解析失败');}
+  expIoHandleFile(f);
 });
 document.getElementById('eiMode').addEventListener('change',()=>expIoPreview());
 document.getElementById('eiImport').addEventListener('click',expIoImport);
@@ -4173,9 +4208,145 @@ document.getElementById('qtList').addEventListener('click',e=>{
   const b=e.target.closest('[data-qt]');if(b)qaSetTopic(b.dataset.qt);
 });
 document.getElementById('qtSearch').addEventListener('input',e=>{qtFilter=e.target.value;qaRenderTopicList();});
-const spAutoChanged=settleSavings();
+/* 启动静默结算，不再弹窗打扰 */
+settleSavings();
+
+/* ---------- App 原生适配层（LifeNative）· 浏览器环境自动回退 ---------- */
+var lifeFollowSystem=true, lifeSystemDark=false, lifeCbSeq=0, lifeCbMap={};
+function lifeIsApp(){return !!(window.LifeNative&&window.LifeNative.isNative&&window.LifeNative.isNative());}
+function lifeEffectiveTheme(){return lifeIsApp()&&lifeFollowSystem?(lifeSystemDark?'dark':'light'):state.theme;}
+function lifeBase64ToBytes(b64){
+  var bin=atob(String(b64)||''),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function lifeBytesToBase64(bytes){
+  var bin='',chunk=0x8000;
+  for(var i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode.apply(null,Array.prototype.slice.call(bytes,i,i+chunk));
+  return btoa(bin);
+}
+function lifeTextToBase64(text){return lifeBytesToBase64(new TextEncoder().encode(String(text)));}
+function lifeBase64ToText(b64){return new TextDecoder('utf-8').decode(lifeBase64ToBytes(b64));}
+window.__lifeNativeCallback=function(id,res){
+  var fn=lifeCbMap[id];delete lifeCbMap[id];
+  if(fn)fn(res||{});
+};
+window.__lifeSystemTheme=function(dark){
+  lifeSystemDark=!!dark;
+  try{render();}catch(e){}
+};
+function lifeSaveFile(text,name,mime,onDone){
+  if(lifeIsApp()&&window.LifeNative.saveFile){
+    var id='cb'+(++lifeCbSeq);
+    lifeCbMap[id]=function(res){
+      if(res&&res.ok&&onDone)onDone(true);
+      else if(onDone)onDone(false,res&&res.reason);
+    };
+    try{window.LifeNative.saveFile(lifeTextToBase64(text),name,mime,id);}
+    catch(e){delete lifeCbMap[id];if(onDone)onDone(false,e.message);}
+    return;
+  }
+  try{
+    var blob=new Blob([text],{type:mime||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    if(onDone)onDone(true);
+  }catch(e){if(onDone)onDone(false,e.message);}
+}
+function lifeShareFile(text,name,mime){
+  if(!lifeIsApp()||!window.LifeNative.shareFile)return;
+  try{window.LifeNative.shareFile(lifeTextToBase64(text),name,mime);}catch(e){}
+}
+function lifeExportFlow(text,name,mime,okMsg){
+  lifeSaveFile(text,name,mime,function(ok,reason){
+    if(ok){
+      if(okMsg)toast(okMsg);
+      if(lifeIsApp())lifeConfirm('分享文件','文件已保存，是否调起系统分享（可发微信）？').then(function(yes){
+        if(yes)lifeShareFile(text,name,mime);
+      });
+    }else if(reason!=='cancel')toast('导出失败：'+(reason||'未知错误'));
+  });
+}
+function lifePickFile(accept,onDone,needText){
+  if(lifeIsApp()&&window.LifeNative.pickFile){
+    var id='cb'+(++lifeCbSeq);
+    lifeCbMap[id]=function(res){
+      if(!res||!res.ok)return;
+      onDone({name:res.name||'导入文件',text:needText?lifeBase64ToText(res.base64):'',base64:res.base64});
+    };
+    try{window.LifeNative.pickFile(accept,id);}
+    catch(e){delete lifeCbMap[id];toast('无法打开系统文件选择器');}
+    return;
+  }
+  var inp=document.createElement('input');
+  inp.type='file';inp.accept=accept||'*/*';inp.style.display='none';
+  document.body.appendChild(inp);
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];inp.remove();
+    if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){onDone({name:f.name,text:needText?String(rd.result):'',base64:null});};
+    rd.onerror=function(){toast('文件读取失败');};
+    rd.readAsText(f);
+  });
+  inp.click();
+}
+function lifeConfirm(title,msg){
+  return new Promise(function(resolve){
+    var m=document.getElementById('lifeConfirm');
+    document.getElementById('lcTitle').textContent=title||'确认';
+    document.getElementById('lcMsg').textContent=msg||'';
+    m.classList.add('open');
+    function done(v){
+      m.classList.remove('open');
+      document.getElementById('lcYes').onclick=null;
+      document.getElementById('lcNo').onclick=null;
+      m.onclick=null;
+      resolve(v);
+    }
+    document.getElementById('lcYes').onclick=function(){done(true);};
+    document.getElementById('lcNo').onclick=function(){done(false);};
+    m.onclick=function(e){if(e.target===m)done(false);};
+  });
+}
+window.__lifeExternalFile=function(o){
+  if(!o||!o.base64)return;
+  var name=String(o.name||'导入文件');
+  lifeConfirm('外部文件导入','检测到从其他应用打开的文件「'+name+'」，是否导入？').then(function(ok){
+    if(!ok)return;
+    if(/\.json$/i.test(name)){
+      try{
+        var obj=JSON.parse(lifeBase64ToText(o.base64));
+        if(!obj||!Array.isArray(obj.tasks))throw new Error('bad');
+        state=normalizeState(obj);migrateSchema();migrateWork();settleSavings();save();render();
+        toast('备份已恢复');
+      }catch(e){toast('文件格式不正确');}
+    }else{
+      page='finance';finSub='expense';render();
+      var modal=document.getElementById('expIoModal');
+      if(modal)modal.classList.add('open');
+      expIoHandleFile({name:name,__ab:lifeBase64ToBytes(o.base64).buffer});
+    }
+  });
+};
+window.__lifeHandleBack=function(){
+  var open=document.querySelectorAll('.mask.open');
+  if(open.length){open.forEach(function(m){m.classList.remove('open');});return 'true';}
+  if(document.body.classList.contains('exp-add-mode')){
+    page='finance';finSub='expense';render();return 'true';
+  }
+  if(page==='english'&&document.body.classList.contains('eng-study')){
+    state.englishStudy.session=null;render();return 'true';
+  }
+  if(page!=='home'){switchPage('home');return 'true';}
+  return 'false';
+};
+function lifeReportNav(){if(lifeIsApp())document.body.classList.add('life-app');}
+if(lifeIsApp()){
+  document.body.classList.add('life-app');
+  lifeSystemDark=!!(window.LifeNative.isSystemDark&&window.LifeNative.isSystemDark());
+}
 render();
-if(spAutoChanged)toast('已按发薪日自动结算储蓄计划收入');
 </script>
 </body>
 </html>
